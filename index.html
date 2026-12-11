@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b4b">
+<meta name="description" content="Used cars in Nairobi. Browse current stock and message us on WhatsApp.">
+<title>Riman Motor Group | Used Cars in Nairobi</title>
+<!-- Open connections early so the photos and stock list start loading sooner -->
+<link rel="preconnect" href="https://docs.google.com">
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<!-- Meta Pixel (dataset "John"). Sends PageView on load and Contact on WhatsApp/Call taps. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];
+// Load the Meta script once the page has finished loading, so photos are not competing with it.
+// Any calls made before then are queued by the stub above and sent once the script arrives.
+// A 4-second fallback makes sure it still loads on slow connections.
+function loadPixel(){if(loadPixel.done)return;loadPixel.done=!0;t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}
+if(b.readyState==="complete")setTimeout(loadPixel,0);else f.addEventListener("load",function(){setTimeout(loadPixel,300)},{once:!0});
+f.setTimeout(loadPixel,4000);
+}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '8468742039913652');
+
+// Server-side copy of each event (Cloudflare Worker "riman-capi").
+// Same event ID in the browser and on the server, so Meta counts each event once.
+function rimanEid() {
+  return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+function rimanCookie(n) {
+  var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+  return m ? decodeURIComponent(m[1]) : "";
+}
+// Anonymous visitor ID, kept in a cookie for one year. It is not personal data.
+function rimanVisitorId() {
+  var vid = rimanCookie("riman_vid");
+  if (!vid) {
+    vid = rimanEid();
+    document.cookie = "riman_vid=" + vid + "; max-age=31536000; path=/; SameSite=Lax; Secure";
+  }
+  return vid;
+}
+function rimanServer(name, eventId, custom, user) {
+  try {
+    var fbclid = new URLSearchParams(location.search).get("fbclid");
+    var fbc = rimanCookie("_fbc") || (fbclid ? "fb.1." + Date.now() + "." + fbclid : "");
+    var payload = JSON.stringify({ event_name: name, event_id: eventId, event_source_url: location.href, fbp: rimanCookie("_fbp"), fbc: fbc, vid: rimanVisitorId(), custom_data: custom || {}, user: user || null });
+    var url = "https://riman-capi.amarijon88.workers.dev";
+    // sendBeacon still sends when the page is closing (WhatsApp and Call taps)
+    if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }))) return;
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" }, // plain type avoids a CORS preflight
+      body: payload,
+      keepalive: true
+    }).catch(function () {});
+  } catch (_) {}
+}
+
+var rimanPvId = rimanEid();
+fbq('track', 'PageView', {}, { eventID: rimanPvId });
+rimanServer('PageView', rimanPvId, {});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=8468742039913652&ev=PageView&noscript=1"/></noscript>
+<!-- Google Analytics 4 (Riman website stream). Shows visitors, car page views and traffic sources. -->
+<script>
+// The Analytics library loads once the page has finished loading. Anything sent before that is kept and sent once it arrives.
+window.addEventListener("load", function () {
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-X1G5XML4JL";
+  document.head.appendChild(s);
+});
+</script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-X1G5XML4JL');
+</script>
+<style>
+:root{--bg:#f5f6f4;--surface:#fff;--ink:#1a1f1c;--muted:#5d6861;--brand:#0b6b4b;--brand-ink:#fff;--line:#e1e5e2;--wa:#25d366;--tint:#e8f3ee}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+.top{background:var(--brand);color:var(--brand-ink);padding:18px 16px 16px}
+.top h1{margin:0;font-size:21px}
+header.top{padding:24px 16px 20px;background:linear-gradient(135deg,#0b6b4b 0%,#064a33 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+header.top h1{font-size:26px;letter-spacing:-.01em}
+header.top p{font-size:15px}
+.hero-strip{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;font-weight:600}
+.hero-strip span::before{content:"\2713  ";color:#9fe0bf}
+.top p{margin:4px 0 0;font-size:13px;opacity:.9}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.tools input,.tools select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tools select{margin-top:10px}
+.count{padding:12px 16px 0;color:var(--muted);font-size:13px}
+.sell-line{margin:10px 16px 0;font-size:14px}
+.sell-line a{color:var(--brand);font-weight:600}
+.grid{display:grid;gap:14px;padding:12px 16px 16px;grid-template-columns:1fr}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+.card:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.photo{aspect-ratio:4/3;background:#dfe5e1;position:relative}
+.sold-badge,.reserved-badge{position:absolute;top:12px;left:12px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:8px}
+.sold-badge{background:#c62828}
+.reserved-badge{background:#b26a00}
+.reservednote{background:#fdf3e1;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.is-sold .photo img{filter:grayscale(.5);opacity:.75}
+.is-sold .price{color:var(--muted)}
+.soldnote{background:#fbeeee;color:#7a2424;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.photo img,.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg{aspect-ratio:4/3;background:#dfe5e1;width:100%}
+.info{padding:12px 14px 14px}
+.price{font-weight:800;font-size:18px;color:var(--brand)}
+.head .price{display:inline-block;font-size:28px;letter-spacing:-.01em;margin-top:6px;background:var(--tint);padding:6px 14px;border-radius:10px}
+.name{font-weight:600;margin-top:2px}
+.meta{color:var(--muted);font-size:13px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--tint);color:var(--brand)}
+.state{padding:28px 16px;color:var(--muted);text-align:center;grid-column:1/-1}
+.skeleton{height:260px;border-radius:14px;background:linear-gradient(90deg,#e9ede9,#f4f6f4,#e9ede9);background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
+@keyframes sh{to{background-position:-200% 0}}
+.sell{margin:4px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sell h2{margin:0 0 6px;font-size:17px}
+.sell p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.visit{margin:0 16px 16px;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 20px}
+footer a{color:var(--muted)}
+.privacy{margin:8px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.5}
+.privacy h2{font-size:17px;margin:0 0 6px}
+.privacy h3{font-size:15px;margin:14px 0 4px}
+.privacy p,.privacy li{margin:4px 0;color:var(--muted)}
+.privacy ul{padding-left:18px;margin:4px 0}
+.btn{display:block;text-align:center;padding:14px 12px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;width:100%;font-size:15px}
+.btn-wa{background:#13803f;color:#fff}
+.btn-call{background:var(--brand);color:var(--brand-ink)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#sellBtn{background:#13803f;color:#fff;border:1px solid #13803f}
+.bar .btn-contact{flex:2;height:48px;background:#2e3a41;color:#fff;font-weight:600;border:0}
+.sheet.top{z-index:21}
+.field{display:block;margin:12px 0;font-size:14px;color:var(--muted)}
+.field input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;color:var(--ink);background:#fff}
+.phone{display:flex;align-items:stretch;margin-top:4px}
+.phone span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--tint);font-size:16px;color:var(--ink)}
+.phone input{margin-top:0;border-radius:0 10px 10px 0;flex:1;min-width:0}
+.cbtns{display:grid;gap:8px;margin-top:14px}
+.cbtns .btn{display:flex;align-items:center;justify-content:center;gap:10px}
+.cbtns svg{width:22px;height:22px;flex:0 0 auto}
+.cnudge{color:#b3261e;font-size:14px;margin:10px 0 0}
+.btn.off{opacity:.4;filter:grayscale(1)}
+.cnudge[hidden]{display:none}
+.sell-text{background:#e8ebea;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.sell-text h2,.sell-text p{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;color:#2b3436;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bar .btn{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;font-size:15px;letter-spacing:.01em}
+.bar .btn svg{width:22px;height:22px;flex:0 0 auto}
+/* Each button is a full-width column (like an Android dock); the circle is drawn in the middle */
+.bar .btn-round{flex:1;width:auto;height:84px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;position:relative}
+.bar .btn-round::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;z-index:0}
+.bar .btn-wa.btn-round::before{width:76px;height:76px}
+.bar .btn-round svg{position:relative;z-index:1;width:28px;height:28px}
+/* Each button its own colour, styled like an app icon */
+.bar .btn-home::before{background:radial-gradient(circle at 50% 35%,#ffffff,#e4e7e6);border:5px solid #d43f86;box-shadow:0 2px 6px rgba(20,30,25,.25)}
+.bar .btn-wa::before{background:radial-gradient(circle at 50% 28%,#63e884,#22b653 55%,#12873c);box-shadow:0 3px 8px rgba(18,135,60,.45),inset 0 -3px 6px rgba(0,0,0,.18)}
+.bar .btn-call::before{background:radial-gradient(circle at 50% 35%,#ffffff,#eef2f8);box-shadow:0 2px 6px rgba(20,30,25,.25)}
+.bar .btn-home{color:#3c4a52}
+.bar .btn-wa{color:#fff}
+.bar .btn-call{color:#0b57d0}
+.btn-round{box-sizing:border-box}
+.btn-home svg{width:24px;height:24px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.sheet.open{display:flex}
+.panel{background:var(--surface);width:100%;max-width:680px;max-height:78vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))}
+.grip{width:40px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 10px}
+.panel{color:var(--ink)}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 16px}
+.gallery>*{flex:0 0 88%;scroll-snap-align:center;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f3f5f4}
+.gallery img{object-fit:contain}
+.car-contact{display:flex;gap:10px;margin:14px 0 6px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 14px;padding:12px 6px;border-radius:12px;background:#f3f5f4;text-align:center}
+.fact strong{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.facts .fact small{display:none}
+.fact small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 6px}
+.kv small{display:block;color:var(--muted);font-size:12px}
+.kv span{font-size:15px}
+.car-contact{display:flex;gap:10px;margin:14px 0 6px}
+.car-cta{flex:1;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;background:#fff;color:#13803f;border:1.5px solid #13803f;text-decoration:none;font:600 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.car-cta.wa{background:#13803f;color:#fff}
+.car-cta svg{width:20px;height:20px;flex:0 0 auto}
+.car-cta span{white-space:nowrap}
+@media (min-width:640px){.gallery>*{flex-basis:70%}}
+.gwrap{position:relative}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}
+.g-nav:disabled{opacity:.3;cursor:default}
+.g-prev{left:22px}
+.g-next{right:22px}
+.pad{padding:0 16px}
+.pad h2{margin:14px 0 4px;font-size:20px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.spec{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.spec small{display:block;color:var(--muted);font-size:12px}
+.specs4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.specs4 .spec{padding:6px 6px;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.specs4 .feat{white-space:normal;line-height:1.25}
+.more{margin:0 0 10px}
+.more summary{font-size:14px;color:var(--accent,#0b6b4f);cursor:pointer;padding:6px 0}
+.desc{white-space:pre-line;font-size:15px;margin:10px 0}
+.desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:8px 0 2px}
+.desc.clamp.open{display:block;overflow:visible}
+.readmore{background:none;border:0;color:var(--accent,#0b6b4f);font-size:15px;font-weight:600;padding:4px 0 10px;cursor:pointer}
+.readmore[hidden]{display:none}
+.actions{display:grid;gap:8px;margin-top:12px}
+.close{background:none;border:0;color:var(--muted);padding:10px;cursor:pointer;width:100%}
+.cta{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;background:var(--surface);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin-top:12px}
+.cta .btn{flex:1}
+.cta .btn-wa{flex:2}
+.pay{margin:10px 0 0;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--tint)}
+.gallery [data-idx]{cursor:zoom-in}
+.viewer{position:fixed;inset:0;z-index:30;background:#000;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.v-stage{position:relative;flex:1;overflow:hidden;touch-action:none}
+.v-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.v-count{position:absolute;top:20px;left:16px;color:#fff;font-size:14px;z-index:2}
+.v-close{position:absolute;top:10px;right:12px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:24px;cursor:pointer}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:56px;height:56px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:36px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);padding:0}
+.v-nav:disabled{opacity:.3;cursor:default}
+.v-prev{left:10px}
+.v-next{right:10px}
+.gcount{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 4px}
+.head h2{margin-top:6px;font-size:28px;font-weight:800;line-height:1.2}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Riman Motor Group</h1>
+  <p>New and used cars in Nairobi. Viewing by appointment.</p>
+  <div class="hero-strip"><span>Viewing by appointment</span><span>Book on WhatsApp</span><span>Sell your car with us</span><span>Can't see your car? Tell us what you want</span></div>
+</header>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make, model or colour" aria-label="Search cars">
+  <div class="chips" id="bands" role="group" aria-label="Price range">
+    <button class="chip" data-band="all" aria-pressed="true">All prices</button>
+    <button class="chip" data-band="low" aria-pressed="false">Under KSh 1M</button>
+    <button class="chip" data-band="mid" aria-pressed="false">KSh 1M to 2M</button>
+    <button class="chip" data-band="high" aria-pressed="false">Above KSh 2M</button>
+  </div>
+  <select id="sort" aria-label="Sort cars">
+    <option value="newest">Newest first</option>
+    <option value="price-asc">Price: low to high</option>
+    <option value="price-desc">Price: high to low</option>
+    <option value="km-asc">Lowest mileage</option>
+  </select>
+</div>
+
+<p class="sell-line"><a href="#" id="sellLink">Have a car to sell? Tell us</a></p>
+<div class="count" id="count" aria-live="polite"></div>
+<main class="grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></main>
+
+<section class="visit">
+  <strong>Viewing:</strong> <span id="viewing"></span>. Message us on WhatsApp to book a time.
+</section>
+
+<section class="privacy" id="privacy">
+  <h2>Privacy notice</h2>
+  <p>Last updated: 25 November 2026</p>
+  <p>Riman Motor Group ("we") runs this website and sells new and used cars in Nairobi.</p>
+
+  <h3>What we collect</h3>
+  <ul>
+    <li>The messages and phone number you send us on WhatsApp, and the number you call from.</li>
+    <li>Activity on this site, recorded by the Meta Pixel: pages you open, and which cars you view or contact us about.</li>
+  </ul>
+
+  <h3>Why we use it</h3>
+  <ul>
+    <li>To reply to your enquiry and arrange viewings.</li>
+    <li>To measure and improve our Facebook and Instagram adverts.</li>
+  </ul>
+
+  <h3>Who we share it with</h3>
+  <ul>
+    <li>Meta (Facebook and Instagram), through the Meta Pixel. Meta may link pixel activity to your Facebook or Instagram account if you use them.</li>
+    <li>We do not sell your personal information.</li>
+  </ul>
+
+  <h3>How long we keep it</h3>
+  <p>WhatsApp messages and call records are kept for 12 months after your last contact, then deleted.</p>
+
+  <h3>Your rights</h3>
+  <p>You can ask us to see, correct or delete your personal information, or to stop messages. Contact us on WhatsApp or by phone on 0723 933 363.</p>
+
+  <h3>Cookies</h3>
+  <p>The Meta Pixel sets cookies on your device. You can clear or block them in your browser settings.</p>
+</section>
+
+<footer>&copy; 2026 Riman Motor Group &middot; Nairobi &middot; <a href="#privacy">Privacy notice</a></footer>
+
+<nav class="bar" aria-label="Main">
+  <button class="tab" id="homeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></button>
+  <button class="tab" id="findBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Find a car</span></button>
+  <button class="tab" id="sellNavBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Sell your car</span></button>
+</nav>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Car photos">
+  <div class="v-count" id="vCount"></div>
+  <button class="v-close" id="vClose" aria-label="Close photos">&times;</button>
+  <div class="v-stage" id="vStage"><img id="vImg" alt=""></div>
+  <button class="v-nav v-prev" id="vPrev" aria-label="Previous photo">&lsaquo;</button>
+  <button class="v-nav v-next" id="vNext" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+<div class="sheet top" id="sellSheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="panel">
+    <div class="grip"></div>
+    <div class="pad">
+      <h2 id="sTitle">Selling your car?</h2>
+      <p class="sintro">We help you find a serious buyer for it. Fill in the details below and send them to us on WhatsApp.</p>
+      <label class="field">Make and model
+        <input id="sCar" type="text" maxlength="60" placeholder="e.g. Subaru Forester 2012">
+      </label>
+      <label class="field">Year and mileage
+        <input id="sYear" type="text" maxlength="60" placeholder="e.g. 2012, 145,000 km">
+      </label>
+      <label class="field">Asking price (KSh)
+        <input id="sPrice" type="text" inputmode="numeric" maxlength="20" placeholder="e.g. 1,400,000">
+      </label>
+      <label class="field">Other details
+        <input id="sNotes" type="text" maxlength="120" placeholder="e.g. logbook ready, accident free">
+      </label>
+      <a class="btn btn-wa" id="sSend" href="#" target="_blank" rel="noopener" data-track="sell" style="margin-top:14px;justify-content:center;display:flex">Send on WhatsApp</a>
+      <button class="close" id="sClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet top" id="wantedSheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="panel">
+    <div class="grip"></div>
+    <div class="pad">
+      <h2 id="wTitle">What car are you looking for?</h2>
+      <label class="field">Make and model
+        <input id="wCar" type="text" maxlength="60" placeholder="e.g. Toyota Harrier">
+      </label>
+      <label class="field">Budget (KSh)
+        <input id="wBudget" type="text" inputmode="numeric" maxlength="20" placeholder="e.g. 1,500,000">
+      </label>
+      <label class="field">Other details
+        <input id="wNotes" type="text" maxlength="120" placeholder="e.g. 2015 or newer, automatic">
+      </label>
+      <a class="btn btn-wa" id="wSend" href="#" target="_blank" rel="noopener" style="margin-top:14px;justify-content:center;display:flex">Send on WhatsApp</a>
+      <button class="close" id="wClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="panel" id="panel"></div>
+</div>
+
+
+<script>
+/* ---------- Settings: change these ---------- */
+const CONFIG = {
+  SHEET_ID: "1kExlx7ZCS3UnoSue8NeSt3wjoev-7uvtP_Dy5P0ias8",
+  SHEET_TAB: "Sheet1",                 // the tab that holds your live stock
+  PHONE_DISPLAY: "0723 933 363",
+  PHONE_INTL: "254723933363",          // country code first, no +
+  VIEWING_AREA: "Nairobi",  // the area you want buyers to see
+  PAYMENT_TEXT: "Cash, trade-in and finance accepted. Hire purchase (HP) not possible."
+};
+
+/* ---------- Helpers ---------- */
+const fmtKES = n => n ? "KSh " + Math.round(n).toLocaleString("en-KE") : "Price on request";
+// Words buyers use on the site. The sheet and Meta keep the codes (GASOLINE, WAGON, SEDAN...).
+const FUEL_LABEL = { GASOLINE: "Petrol", PETROL: "Petrol", DIESEL: "Diesel", HYBRID: "Hybrid", ELECTRIC: "Electric" };
+const BODY_LABEL = { WAGON: "Station wagon", ESTATE: "Station wagon", SEDAN: "Saloon", SALOON: "Saloon", HATCHBACK: "Hatchback", SUV: "SUV", VAN: "Van", PICKUP: "Pickup" };
+function showFuel(v) { const k = (v || "").trim().toUpperCase(); return FUEL_LABEL[k] || v || ""; }
+function showBody(v) { const k = (v || "").trim().toUpperCase(); return BODY_LABEL[k] || v || ""; }
+// Drivetrain comes from the sheet's drivetrain column (Meta codes). Buyers see 2WD, 4WD or AWD.
+// A blank sheet cell shows nothing, so no car is labelled with a guess.
+const DRIVE_LABEL = { "4X2": "2WD", FWD: "2WD", RWD: "2WD", "4X4": "4WD", AWD: "AWD" };
+function drivetrainLabel(v) { return DRIVE_LABEL[(v || "").trim().toUpperCase()] || ""; }
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = parseFloat(String(v ?? "").replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; };
+const waLink = msg => `https://wa.me/${CONFIG.PHONE_INTL}?text=${encodeURIComponent(msg)}`;
+const safeUrl = u => /^https:\/\//i.test(String(u || "")) ? u : "";
+const driveId = u => { const m = String(u || "").match(/(?:\/d\/|[?&]id=)([A-Za-z0-9_-]{15,})/); return m ? m[1] : ""; };
+// One standout feature per car, most important first: roof, 7+ seats, manual. Automatic is the fallback, so the box is never empty.
+const topFeature = (desc, transmission) => {
+  const d = String(desc || "");
+  const roof = d.match(/\b(sun|moon)\s?roof\b/i);
+  if (roof) return roof[1][0].toUpperCase() + roof[1].slice(1).toLowerCase() + "roof";
+  const seats = d.match(/\b(\d{1,2}|seven)[\s-]*(?:seater|seats?)\b/i);
+  if (seats) {
+    const n = seats[1].toLowerCase() === "seven" ? 7 : Number(seats[1]);
+    if (n >= 7) return n + " seater";
+  }
+  const t = String(transmission || "");
+  if (/manual/i.test(t)) return "Manual";
+  if (/auto/i.test(t)) return "Automatic";
+  return "";
+};
+// Drivetrain as stated in the description. If it's not stated, it defaults to 2WD.
+const drivetrainFrom = desc => {
+  const d = String(desc || "");
+  if (/optional\s+(4\s?wd|4\s?x\s?4)|(4\s?wd|4\s?x\s?4)\s+optional/i.test(d)) return "Optional 4WD";
+  if (/\bawd\b/i.test(d)) return "AWD";
+  if (/\b(4\s?wd|4\s?x\s?4|four[\s-]wheel[\s-]drive)\b/i.test(d)) return "4WD";
+  return "2WD";
+};
+const thumb = (id, w = 800) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const altThumb = (id, w = 800) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+
+function track(name, data, user) {
+  const eventId = rimanEid();
+  if (typeof window.fbq === "function") window.fbq("track", name, data, { eventID: eventId });
+  rimanServer(name, eventId, data, user);
+}
+
+// Set to true once resized photos (800px wide) are uploaded to GitHub as photo-<vehicle id>-<number>.jpg
+const HOSTED_PHOTOS = false;
+function localPhoto(c, i) {
+  return HOSTED_PHOTOS && c.id ? `photo-${encodeURIComponent(c.id)}-${i + 1}.jpg` : "";
+}
+// If a hosted photo is missing, the site falls back to the Google Drive copy
+function img(fid, alt, eager, w = 800, prio = "", local = "") {
+  if (!fid) return `<div class="noimg" role="img" aria-label="${esc(alt)}"></div>`;
+  return `<img src="${local || thumb(fid, w)}" alt="${esc(alt)}" loading="${eager ? "eager" : "lazy"}"${prio ? ` fetchpriority="${prio}"` : ""} data-alt="${local ? thumb(fid, w) : altThumb(fid, w)}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.style.display='none'}">`;
+}
+
+/* ---------- Load stock from the Google Sheet ---------- */
+const GVIZ = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(CONFIG.SHEET_TAB)}`;
+
+async function fetchRows() {
+  const res = await fetch(GVIZ, { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return parseGviz(await res.text());
+}
+
+// Turns the sheet's raw response text into rows. Used for the live sheet and for the stock.json copy.
+function parseGviz(text) {
+  const table = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)).table;
+
+  let labels = table.cols.map(c => (c.label || "").trim());
+  let rows = table.rows.map(r => r.c.map(cell => cell ? String(cell.f ?? cell.v ?? "") : ""));
+  // If the header row wasn't detected, use the first row as headers
+  if (labels.every(l => !l || /^[A-Z]{1,2}$/.test(l))) {
+    labels = (rows.shift() || []).map(v => v.trim());
+  }
+  return rows
+    .filter(r => r.some(v => v !== ""))
+    .map(r => Object.fromEntries(labels.map((l, i) => [l, r[i] ?? ""]).filter(([k]) => k)));
+}
+
+function toCar(r) {
+  const seen = new Set(), images = [];
+  for (let i = 0; i < 10; i++) {
+    const fid = driveId(r[`image[${i}].url`]);
+    if (fid && !seen.has(fid)) { seen.add(fid); images.push(fid); }
+  }
+  const desc = r.description || "";
+  const status = `${r.availability || ""} ${r.Availability || ""}`.toLowerCase();
+  const sold = /^yes$/i.test((r.Sold || "").trim()) || /sold/.test(status);
+  const soldDate = parseDay(r["Sold date"]);
+  const reserved = !sold && (/^yes$/i.test((r.Reserved || "").trim()) || /reserved/.test(status));
+  return {
+    id: String(r.vehicle_id || ""),
+    title: r.title || `${r.year} ${r.make} ${r.model}`.trim(),
+    make: r.make || "", model: r.model || "",
+    year: num(r.year), price: num(r.price), km: num(r["mileage.value"]),
+    unit: /mile/i.test(r["mileage.unit"] || "") ? "miles" : "km",
+    body: r.body_style || "", condition: r.state_of_vehicle || "",
+    colour: r.exterior_color || "", transmission: r.transmission || "", fuel: r.fuel_type || "",
+    engine: (desc.match(/(\d{3,4})\s*cc/i) || [])[1] || "",
+    logbook: /logbook/i.test(desc),
+    accidentFree: /accident[\s-]?free/i.test(desc),
+    feature: topFeature(desc, r.transmission),
+    drivetrain: drivetrainLabel(r.drivetrain),
+    driveCode: (r.drivetrain || "").trim().toUpperCase(),
+    // Buyers see "petrol". The sheet keeps GASOLINE, and Meta gets the code from the fuel column.
+    description: desc.replace(/\bgasoline\b/gi, "petrol"),
+    images,
+    link: safeUrl(r.url),
+    available: !sold && !reserved && !/unavailable/.test(status),
+    reserved,
+    sold,
+    soldDate
+  };
+}
+
+/* ---------- Sold cars: keep only the most recent few ---------- */
+const MAX_SOLD = 10; // how many sold cars stay visible on the site
+
+// Reads "2026-11-27" or "27/11/2026" (or anything Date can parse). Returns 0 if blank.
+function parseDay(s) {
+  s = String(s || "").trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
+  const t = Date.parse(s);
+  return isNaN(t) ? 0 : t;
+}
+
+// The most recently sold cars. Sold cars with no date count as oldest.
+function shownSold() {
+  return CARS.filter(c => c.sold)
+    .sort((a, b) => b.soldDate - a.soldDate)
+    .slice(0, MAX_SOLD);
+}
+
+/* ---------- State, filtering, sorting ---------- */
+let CARS = [];
+let currentCar = null;
+let carEngaged = false; // true once the buyer has swiped photos, opened details or stayed 5 seconds
+const state = { q: "", band: "all", sort: "newest" };
+
+function passes(c) {
+  const q = state.q.trim().toLowerCase();
+  if (q && !`${c.title} ${c.make} ${c.model} ${c.colour} ${c.body}`.toLowerCase().includes(q)) return false;
+  if (state.band === "low")  return c.price > 0 && c.price < 1000000;
+  if (state.band === "mid")  return c.price >= 1000000 && c.price <= 2000000;
+  if (state.band === "high") return c.price > 2000000;
+  return true;
+}
+
+const priceOr = c => c.price || 1e12; // unpriced cars sort last
+
+function sorted(list) {
+  const by = {
+    "newest":     (a, b) => b.year - a.year,
+    "price-asc":  (a, b) => priceOr(a) - priceOr(b),
+    "price-desc": (a, b) => (b.price || 0) - (a.price || 0),
+    "km-asc":     (a, b) => (a.km || 1e12) - (b.km || 1e12)
+  }[state.sort];
+  return [...list].sort(by);
+}
+
+/* ---------- Rendering ---------- */
+function cardHTML(c, i = 99) {
+  const tags = [c.logbook && "Logbook ready", c.accidentFree && "Accident free", c.condition]
+    .filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  const km = c.km ? `${c.km.toLocaleString("en-KE")} ${c.unit} · ` : "";
+  const priceText = c.sold ? "SOLD" : fmtKES(c.price);
+  const badge = c.sold ? '<span class="sold-badge">SOLD</span>'
+    : c.reserved ? '<span class="reserved-badge">RESERVED</span>' : "";
+  const cls = c.sold ? " is-sold" : c.reserved ? " is-reserved" : "";
+  return `
+  <div class="card${cls}" role="button" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.title)}, ${esc(priceText)}">
+    <div class="photo">${img(c.images[0], c.title, i < 3, 600, i < 3 ? "high" : "", localPhoto(c, 0))}${badge}</div>
+    <div class="info">
+      <div class="price">${esc(priceText)}</div>
+      <div class="name">${esc(c.title)}</div>
+      <div class="meta">${esc(km)}${esc(c.transmission)}${c.fuel ? " · " + esc(showFuel(c.fuel)) : ""}</div>
+      <div class="tags">${tags}</div>
+    </div>
+  </div>`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+  const available = sorted(CARS.filter(c => c.available).filter(passes));
+  const reservedList = sorted(CARS.filter(c => c.reserved).filter(passes));
+  const soldList = shownSold().filter(passes);
+
+  if (!CARS.some(c => c.available || c.reserved || c.sold)) {
+    count.textContent = "";
+    grid.innerHTML = `<div class="state">No cars listed right now. WhatsApp us and we will tell you what is coming in.</div>`;
+    return;
+  }
+  const list = [...available, ...reservedList, ...soldList];
+  count.textContent = `${available.length} car${available.length === 1 ? "" : "s"} available`;
+  grid.innerHTML = list.length
+    ? list.map((c, i) => cardHTML(c, i)).join("")
+    : `<div class="state">No cars match. Try another search or price range, or WhatsApp us and we will look for you.</div>`;
+}
+
+// Picks the single most important standout feature from the description, in priority order.
+// Only words the description actually uses; "5-seater" if none is found.
+function uniqueFeature(c) {
+  const d = (c.description || "").toLowerCase();
+  const rules = [
+    [/\b(sun|moon)\s?roof\b/, "Sunroof"],
+    [/\b7[\s-]?seater\b|\bseven[\s-]seater\b/, "7-seater"],
+    [/\bhybrid\b/, "Hybrid"],
+    [/\b4\s?wd\b|\b4x4\b|\bawd\b|four[\s-]wheel/, "4WD"],
+    [/\bturbo/, "Turbo"],
+    [/\bleather\b/, "Leather"],
+    [/\breverse camera\b|\brear camera\b/, "Reverse camera"]
+  ];
+  const found = rules.filter(([re]) => re.test(d)).map(([, label]) => label);
+  return found.length ? found[0] : "5-seater";
+}
+
+// Extra vehicle details for the View Content event, in the values Meta's vehicle guide uses.
+// Only fields the car actually has are sent.
+function vehicleParams(c) {
+  const p = {};
+  if (c.make) p.make = c.make;
+  if (c.model) p.model = c.model;
+  if (c.year) p.year = String(c.year);
+  const t = (c.transmission || "").toLowerCase();
+  if (/auto/.test(t)) p.transmission = "Automatic";
+  else if (/manual/.test(t)) p.transmission = "Manual";
+  const f = (c.fuel || "").toLowerCase();
+  if (/diesel/.test(f)) p.fuel_type = "DIESEL";
+  else if (/hybrid/.test(f)) p.fuel_type = "HYBRID";
+  else if (/electric/.test(f)) p.fuel_type = "ELECTRIC";
+  else if (/petrol|gasoline/.test(f)) p.fuel_type = "GASOLINE";
+  // Body style uses Meta's codes. The sheet may still say ESTATE or SALOON during the switch.
+  const bodyCodes = { ESTATE: "WAGON", SALOON: "SEDAN" };
+  const b = (c.body || "").trim().toUpperCase();
+  const body = bodyCodes[b] || b;
+  if (["WAGON", "SEDAN", "SUV", "HATCHBACK", "VAN"].includes(body)) p.body_style = body;
+  // Meta's code straight from the sheet. A car with no drivetrain in the sheet sends nothing.
+  if (["4X2", "4X4", "AWD", "FWD", "RWD"].includes(c.driveCode)) p.drivetrain = c.driveCode;
+  return p;
+}
+
+function openCar(id) {
+  const c = CARS.find(x => x.id === id);
+  if (!c) return;
+  currentCar = c;
+  history.replaceState(null, "", "#car=" + encodeURIComponent(c.id));
+  track("ViewContent", {
+    content_name: c.title,
+    content_ids: [c.id],
+    content_type: "vehicle",
+    ...(c.price ? { value: c.price, currency: "KES" } : {}),
+    ...vehicleParams(c)
+  });
+  ga("view_item", { item_id: c.id, item_name: c.title, currency: "KES", value: c.price || 0 });
+
+  const msg = `Hi, please send me the photos and details of the ${c.title}${c.id ? " (ref " + c.id + ")" : ""} at ${fmtKES(c.price)}. Is it still available?`;
+  // Always four boxes: one standout feature, engine, fuel and drivetrain. Year is already in the title.
+  // Key facts across the top, then the details as label and value pairs. Empty details are left out.
+  const facts = [
+    [uniqueFeature(c), "Feature"],
+    [c.transmission || "—", "Transmission"],
+    [showFuel(c.fuel) || "—", "Fuel"],
+    [c.engine ? c.engine + "cc" : "—", "Engine"]
+  ];
+  const details = [
+    ["Make", c.make], ["Model", c.model], ["Year", c.year],
+    ["Body", showBody(c.body)], ["Colour", c.colour], ["Drivetrain", c.drivetrain], ["Condition", c.condition]
+  ].filter(([, v]) => v !== "" && v !== null && v !== undefined && v !== 0);
+  // The first two photos use the 600px size, the same as the car list, so they are already downloaded and show at once.
+  // The rest use 800px for sharper scrolling.
+  const gallery = c.images.length
+    ? c.images.map((fid, i) => `<div data-idx="${i}">${img(fid, c.title, i < 2, i < 2 ? 600 : 800, i < 2 ? "high" : "", localPhoto(c, i))}</div>`).join("")
+    : `<div class="noimg"></div>`;
+  // Short description shown above the photos, so buyers read it without swiping. "Read more" opens the full text.
+  const descBlock = c.description
+    ? `<div class="pad"><div class="desc clamp" id="desc">${esc(c.description)}</div><button class="readmore" id="readMore" hidden>Read more</button></div>`
+    : "";
+
+  document.getElementById("panel").innerHTML = `
+    <div class="grip"></div>
+    <div class="gwrap"><div class="gallery">${gallery}</div>${c.images.length > 1 ? `<button class="g-nav g-prev" id="gPrev" aria-label="Previous photo">&lsaquo;</button><button class="g-nav g-next" id="gNext" aria-label="Next photo">&rsaquo;</button>` : ""}</div>
+    <div class="gcount" id="gcount">1 / ${Math.max(c.images.length, 1)}</div>
+    <div class="pad head">
+      <h2 id="dTitle">${esc(c.title)}</h2>
+      <div class="price">${c.sold ? "SOLD" : esc(fmtKES(c.price))}</div>
+    </div>
+    <div class="pad">
+      ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
+        : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
+      <div class="car-contact">
+        <a class="car-cta wa" id="carWa" href="#" target="_blank" rel="noopener" data-track="whatsapp" aria-label="WhatsApp about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+        <a class="car-cta" id="carCall" href="#" data-track="call" aria-label="Call us"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="facts">${facts.map(([v, k]) => `<div class="fact"><strong>${esc(String(v))}</strong><small>${k}</small></div>`).join("")}</div>
+      <div class="grid2">${details.map(([k, v]) => `<div class="kv"><small>${k}</small><span>${esc(String(v))}</span></div>`).join("")}</div>
+    </div>
+    ${descBlock}
+    <div class="pad">
+      <div class="pay"><strong>Payment:</strong> ${esc(CONFIG.PAYMENT_TEXT)}</div>
+    </div>
+    </div>`;
+  // WhatsApp names this car. Call dials the shop.
+  document.getElementById("carWa").href = waLink(contactMessage());
+  document.getElementById("carCall").href = `tel:+${CONFIG.PHONE_INTL}`;
+  // Show "Read more" only when the description is actually cut off
+  const dEl = document.getElementById("desc");
+  const rm = document.getElementById("readMore");
+  if (dEl && rm) {
+    // Measured on the next frame, because a hidden element has no size yet
+    requestAnimationFrame(() => { if (dEl.scrollHeight > dEl.clientHeight + 2) rm.hidden = false; });
+    rm.addEventListener("click", () => {
+      const open = dEl.classList.toggle("open");
+      rm.textContent = open ? "Show less" : "Read more";
+    });
+  }
+  const g = document.querySelector("#panel .gallery");
+  const gc = document.getElementById("gcount");
+  const gp = document.getElementById("gPrev");
+  const gn = document.getElementById("gNext");
+  carEngaged = false;
+  const viewed = c;
+  setTimeout(() => { if (currentCar === viewed) carEngaged = true; }, 5000);
+  document.querySelector("#panel .more")?.addEventListener("toggle", () => { carEngaged = true; });
+  if (g) {
+    const n = Math.max(c.images.length, 1);
+    // Distance from one photo to the next, including the gap between them
+    const stepW = () => {
+      const d = g.children[1] ? g.children[1].offsetLeft - g.children[0].offsetLeft : 0;
+      return d > 0 ? d : (g.clientWidth || 1); // the sheet is still hidden at this point, so fall back to a safe width
+    };
+    const current = () => clamp(Math.round(g.scrollLeft / stepW()), 0, n - 1);
+    const paintNav = () => {
+      const i = current();
+      if (gc) gc.textContent = `${i + 1} / ${n}`;
+      if (gp) gp.disabled = i <= 0;
+      if (gn) gn.disabled = i >= n - 1;
+    };
+    const go = dir => {
+      g.scrollTo({ left: clamp(current() + dir, 0, n - 1) * stepW(), behavior: "smooth" });
+      ga("photo_nav", { item_id: c.id, method: "arrow", viewer: "sheet" });
+    };
+    gp?.addEventListener("click", () => go(-1));
+    gn?.addEventListener("click", () => go(1));
+    // Log one swipe event when a finger drag on the gallery settles
+    let dragged = false, settle = null;
+    g.addEventListener("pointerdown", () => { dragged = true; }, { passive: true });
+    g.addEventListener("scroll", () => {
+      carEngaged = true;
+      paintNav();
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (dragged) ga("photo_nav", { item_id: c.id, method: "swipe", viewer: "sheet" });
+        dragged = false;
+      }, 350);
+    }, { passive: true });
+    paintNav();
+    requestAnimationFrame(paintNav); // measure again once the sheet is visible
+  }
+  document.getElementById("sheet").classList.add("open");
+}
+
+function closeSheet() {
+  document.getElementById("sheet").classList.remove("open");
+  currentCar = null;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+/* ---------- Events ---------- */
+let searchTimer = null;
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value;
+  renderGrid();
+  // Log a search only after the buyer pauses typing, so each keystroke isn't counted
+  clearTimeout(searchTimer);
+  const term = e.target.value.trim();
+  if (term.length >= 2) searchTimer = setTimeout(() => ga("search", { search_term: term.slice(0, 100) }), 1500);
+});
+document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; renderGrid(); });
+
+document.getElementById("bands").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  state.band = chip.dataset.band;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+  renderGrid();
+});
+
+const grid = document.getElementById("grid");
+// Start downloading the car's second photo the moment the finger touches the card, so it is ready when the car page opens.
+// Same address and size as the car page uses, so nothing is downloaded twice. Tracking is not touched.
+function preloadSecondPhoto(id) {
+  const c = CARS.find(x => x.id === id);
+  if (!c || !c.images || c.images.length < 2) return;
+  const pre = new Image();
+  pre.src = localPhoto(c, 1) || thumb(c.images[1], 600);
+}
+grid.addEventListener("pointerdown", e => {
+  const card = e.target.closest(".card");
+  if (card) preloadSecondPhoto(card.dataset.id);
+}, { passive: true });
+grid.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (card) openCar(card.dataset.id);
+});
+grid.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".card");
+  if (card) { e.preventDefault(); openCar(card.dataset.id); }
+});
+
+document.getElementById("sheet").addEventListener("click", e => {
+  if (e.target.id === "sheet" || e.target.id === "closeSheet") closeSheet();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || viewerOpen()) return;
+  if (document.getElementById("wantedSheet").classList.contains("open")) closeWanted();
+  else if (document.getElementById("sellSheet").classList.contains("open")) closeSell();
+  else closeSheet();
+});
+
+// Conversion tracking: WhatsApp, Call and Sell taps
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-track]");
+  if (!t) return;
+  // Every WhatsApp or Call tap is a Lead. The Sell button stays a Contact.
+  const buyer = t.dataset.track === "whatsapp" || t.dataset.track === "call";
+  track(buyer ? "Lead" : "Contact", {
+    content_name: currentCar ? currentCar.title : "General enquiry",
+    content_ids: currentCar ? [currentCar.id] : [],
+    content_category: "vehicle"
+  }, null);
+  // Same split for Google Analytics
+  if (buyer) ga("generate_lead", { item_id: currentCar ? currentCar.id : "", item_name: currentCar ? currentCar.title : "General enquiry", link_type: t.dataset.track });
+  else ga("contact_click", { link_type: t.dataset.track, item_id: currentCar ? currentCar.id : "" });
+  // WhatsApp and Call open in the same tab, which can cut off the tracking request.
+  // Hold the link for a moment so the event is sent first.
+  if (t.tagName === "A" && t.target !== "_blank" && t.getAttribute("href") && t.getAttribute("href") !== "#") {
+    e.preventDefault();
+    const href = t.href;
+    setTimeout(() => { window.location.href = href; }, 400);
+  }
+});
+
+// Sends an event to Google Analytics if it has loaded
+function ga(name, params) {
+  if (typeof gtag === "function") gtag("event", name, params);
+}
+
+/* ---------- Static links ---------- */
+document.getElementById("viewing").textContent = CONFIG.VIEWING_AREA;
+
+/* ---------- Start ---------- */
+async function init() {
+  let showingCache = false;
+  // Show the last known stock straight away, then refresh it from the sheet
+  try {
+    const cached = JSON.parse(localStorage.getItem("riman-stock") || "null");
+    if (cached && cached.length) {
+      CARS = cached.map(toCar).filter(c => c.title);
+      renderGrid();
+      openFromHash();
+      showingCache = true;
+    }
+  } catch (_) {}
+  if (!showingCache) grid.innerHTML = [1, 2, 3].map(() => `<div class="skeleton"></div>`).join("");
+  // Fast first: the stock.json copy saved on this website. A small automatic update keeps it within minutes of the sheet.
+  if (!showingCache) {
+    try {
+      const res = await fetch("stock.json", { cache: "no-cache" });
+      if (res.ok) {
+        const fast = parseGviz(await res.text()).map(toCar).filter(c => c.title);
+        if (fast.length) {
+          CARS = fast;
+          renderGrid();
+          openFromHash();
+          showingCache = true;
+        }
+      }
+    } catch (_) {}
+  }
+  // Then the live Google Sheet, which corrects anything that has changed.
+  // If the cached list is already showing, wait until the page has finished loading, so this call
+  // does not compete with the first photos. The list still updates from the sheet, a moment later.
+  const runLive = async () => {
+  try {
+    const rows = await fetchRows();
+    try { localStorage.setItem("riman-stock", JSON.stringify(rows)); } catch (_) {}
+    CARS = rows.map(toCar).filter(c => c.title);
+    renderGrid();
+    if (!currentCar) openFromHash();
+  } catch (err) {
+    console.error(err);
+    if (!showingCache) {
+      document.getElementById("count").textContent = "";
+      grid.innerHTML = `<div class="state">We could not load the stock list. WhatsApp us and we will send you what is available.</div>`;
+    }
+  }
+  };
+  if (showingCache && document.readyState !== "complete") {
+    window.addEventListener("load", () => setTimeout(runLive, 300), { once: true });
+  } else {
+    await runLive();
+  }
+}
+/* ---------- Full-screen photo viewer: pinch to zoom, swipe between photos ---------- */
+const viewer = document.getElementById("viewer");
+const vStage = document.getElementById("vStage");
+const vImg = document.getElementById("vImg");
+const vCount = document.getElementById("vCount");
+const vPrevBtn = document.getElementById("vPrev");
+const vNextBtn = document.getElementById("vNext");
+const V = { list: [], i: 0, s: 1, x: 0, y: 0 };
+const pointers = new Map();
+let pinchStart = null, downX = 0, downY = 0, swipeDx = 0, swipeDy = 0, lastTap = 0;
+
+const viewerOpen = () => viewer.classList.contains("open");
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+function paint() {
+  vImg.style.transform = `translate(${V.x}px, ${V.y}px) scale(${V.s})`;
+}
+
+function resetZoom() {
+  V.s = 1; V.x = 0; V.y = 0;
+}
+
+function showPhoto() {
+  resetZoom();
+  vImg.dataset.fb = "";
+  vImg.onerror = () => {
+    if (vImg.dataset.fb !== "1") { vImg.dataset.fb = "1"; vImg.src = altThumb(V.list[V.i]); }
+  };
+  vImg.src = thumb(V.list[V.i], 1200);
+  vCount.textContent = `${V.i + 1} / ${V.list.length}`;
+  vPrevBtn.disabled = V.i === 0;
+  vNextBtn.disabled = V.i >= V.list.length - 1;
+  paint();
+}
+
+function openPhotos(list, start) {
+  V.list = list;
+  V.i = start;
+  showPhoto();
+  viewer.classList.add("open");
+}
+
+function closePhotos() {
+  viewer.classList.remove("open");
+  pointers.clear();
+}
+
+function step(dir, method = "swipe") {
+  const next = clamp(V.i + dir, 0, V.list.length - 1);
+  if (next === V.i) return;
+  V.i = next;
+  showPhoto();
+  ga("photo_nav", { item_id: currentCar ? currentCar.id : "", method, viewer: "zoom" });
+}
+
+function toggleZoom() {
+  if (V.s > 1) resetZoom(); else V.s = 2.5;
+  paint();
+}
+
+vStage.addEventListener("pointerdown", e => {
+  vStage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) {
+    downX = e.clientX; downY = e.clientY;
+    swipeDx = swipeDy = 0;
+    const now = Date.now();
+    if (now - lastTap < 300) { toggleZoom(); lastTap = 0; } else { lastTap = now; }
+  }
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinchStart = { d: dist(a, b), s: V.s };
+    swipeDx = swipeDy = 0;
+  }
+});
+
+vStage.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (pointers.size === 2 && pinchStart) {
+    const [a, b] = [...pointers.values()];
+    V.s = clamp(pinchStart.s * dist(a, b) / pinchStart.d, 1, 4);
+  } else if (pointers.size === 1) {
+    if (V.s > 1) {
+      // Zoomed in: drag pans the photo
+      V.x += e.clientX - prev.x;
+      V.y += e.clientY - prev.y;
+      const mx = (V.s - 1) * vStage.clientWidth / 2;
+      const my = (V.s - 1) * vStage.clientHeight / 2;
+      V.x = clamp(V.x, -mx, mx);
+      V.y = clamp(V.y, -my, my);
+    } else {
+      // Normal zoom: horizontal drag swipes to the next or previous photo
+      swipeDx = e.clientX - downX;
+      swipeDy = e.clientY - downY;
+    }
+  }
+  paint();
+});
+
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchStart = null;
+  if (pointers.size === 0) {
+    if (V.s === 1 && Math.abs(swipeDx) > 60 && Math.abs(swipeDx) > Math.abs(swipeDy)) {
+      step(swipeDx < 0 ? 1 : -1);
+    }
+    if (V.s < 1.05) resetZoom();
+    swipeDx = swipeDy = 0;
+    paint();
+  }
+}
+vStage.addEventListener("pointerup", endPointer);
+vStage.addEventListener("pointercancel", endPointer);
+
+document.getElementById("vClose").addEventListener("click", closePhotos);
+document.getElementById("vPrev").addEventListener("click", () => step(-1, "arrow"));
+document.getElementById("vNext").addEventListener("click", () => step(1, "arrow"));
+document.addEventListener("keydown", e => {
+  if (!viewerOpen()) return;
+  if (e.key === "Escape") closePhotos();
+  if (e.key === "ArrowLeft") step(-1, "key");
+  if (e.key === "ArrowRight") step(1, "key");
+});
+
+// Tapping a photo in the car details opens the viewer on that photo
+document.getElementById("sheet").addEventListener("click", e => {
+  const tile = e.target.closest("[data-idx]");
+  if (tile && currentCar) openPhotos(currentCar.images, Number(tile.dataset.idx));
+});
+
+/* ---------- Deep links: ...#car=VEHICLE_ID opens that car directly ---------- */
+function openFromHash() {
+  // Accepts both ?car=ID (survives redirects) and #car=ID
+  const fromQuery = new URLSearchParams(location.search).get("car");
+  const fromHash = (location.hash.match(/^#car=(.+)$/) || [])[1];
+  const raw = fromQuery || fromHash;
+  if (!raw) return;
+  const id = decodeURIComponent(raw);
+  if (CARS.some(c => c.id === id && (c.available || c.reserved || shownSold().includes(c)))) openCar(id);
+}
+
+document.getElementById("sheet").addEventListener("click", async e => {
+  if (e.target.id !== "shareCar" || !currentCar) return;
+  const url = location.origin + location.pathname + "#car=" + encodeURIComponent(currentCar.id);
+  if (navigator.share) {
+    try { await navigator.share({ title: currentCar.title, text: `${currentCar.title} · ${fmtKES(currentCar.price)}`, url }); } catch (_) {}
+  } else {
+    try { await navigator.clipboard.writeText(url); e.target.textContent = "Link copied"; } catch (_) {}
+  }
+});
+
+/* ---------- WhatsApp message ---------- */
+// WhatsApp message: names the car. Nothing about the buyer is asked for or sent.
+function contactMessage() {
+  if (!currentCar) return "Hi, I'd like to see a car from your website. Is it available for viewing?";
+  const id = currentCar.id ? " (" + currentCar.id + ")" : "";
+  const price = currentCar.price > 0 ? " at " + fmtKES(currentCar.price) : "";
+  return `Hi, I'm interested in the ${currentCar.title}${id}${price}. Is it available for viewing?`;
+}
+
+// Bottom bar: sell link, and the "Find a car" sheet
+function sellMessage() {
+  const car = document.getElementById("sCar").value.trim();
+  const year = document.getElementById("sYear").value.trim();
+  const price = document.getElementById("sPrice").value.trim();
+  const notes = document.getElementById("sNotes").value.trim();
+  let msg = "Hi, I want to sell my car" + (car ? ": " + car : "") + ".";
+  if (year) msg += " Year and mileage: " + year + ".";
+  if (price) msg += " Asking price: KSh " + price + ".";
+  if (notes) msg += " " + notes;
+  return msg;
+}
+function openSell() { document.getElementById("sellSheet").classList.add("open"); }
+function closeSell() { document.getElementById("sellSheet").classList.remove("open"); }
+document.getElementById("sellNavBtn").addEventListener("click", openSell);
+document.getElementById("sellLink").addEventListener("click", e => { e.preventDefault(); openSell(); });
+document.getElementById("sClose").addEventListener("click", closeSell);
+document.getElementById("sellSheet").addEventListener("click", e => { if (e.target.id === "sellSheet") closeSell(); });
+document.getElementById("sSend").addEventListener("click", e => { e.currentTarget.href = waLink(sellMessage()); });
+
+function wantedMessage() {
+  const car = document.getElementById("wCar").value.trim();
+  const budget = document.getElementById("wBudget").value.trim();
+  const notes = document.getElementById("wNotes").value.trim();
+  let msg = "Hi, I'm looking for a car" + (car ? ": " + car : "") + ".";
+  if (budget) msg += " Budget: KSh " + budget + ".";
+  if (notes) msg += " " + notes;
+  return msg;
+}
+function openWanted() { document.getElementById("wantedSheet").classList.add("open"); }
+function closeWanted() { document.getElementById("wantedSheet").classList.remove("open"); }
+document.getElementById("findBtn").addEventListener("click", openWanted);
+document.getElementById("wClose").addEventListener("click", closeWanted);
+document.getElementById("wantedSheet").addEventListener("click", e => { if (e.target.id === "wantedSheet") closeWanted(); });
+// Builds the WhatsApp message from what they typed, just before the link opens
+document.getElementById("wSend").addEventListener("click", e => { e.currentTarget.href = waLink(wantedMessage()); });
+
+document.getElementById("homeBtn").addEventListener("click", () => {
+  closeWanted();
+  closeSell();
+  if (document.getElementById("sheet").classList.contains("open")) closeSheet();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+init();
+</script>
+</body>
+</html>
