@@ -1,6 +1,7 @@
 # Upload this file to GitHub at the path:  .github/workflows/update-stock.yml
-# Every ~10 minutes it copies the Google Sheet into stock.json on the website.
-# It only saves a new copy when the stock has really changed.
+# (replace the contents of the existing update-stock (1).yml, so there is only one stock workflow)
+# Every ~10 minutes it copies the Google Sheet into stock.json, then rebuilds cars.html from it.
+# It only saves when the stock or the car page has really changed.
 
 name: Update stock file
 
@@ -30,14 +31,22 @@ jobs:
           grep -q '"table"' stock.new.json
           mv stock.new.json stock.json
 
-      - name: Save if the stock has changed
+      - name: Rebuild the car page
+        # If this fails, cars.html keeps its last good copy and stock.json is still saved.
+        # Check the Actions log if the car page stops updating.
+        continue-on-error: true
+        run: python3 build_cars_page.py
+
+      - name: Save if the stock or the car page has changed
         run: |
           git config user.name "stock-updater"
           git config user.email "stock-updater@users.noreply.github.com"
           git add stock.json
+          if [ -f cars.html ]; then git add cars.html; fi
           if git diff --staged --quiet; then
             echo "No change in stock"
           else
-            git commit -m "Update stock file"
+            git commit -m "Update stock file and car page"
             git push
           fi
+          
