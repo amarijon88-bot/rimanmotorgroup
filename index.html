@@ -446,13 +446,19 @@ function track(name, data, user) {
 
 // Set to true once resized photos (800px wide) are uploaded to GitHub as photo-<vehicle id>-<number>.jpg
 const HOSTED_PHOTOS = false;
+// Photos hosted on Cloudflare R2 (photos.rimanmotorgroup.co.ke), named <vehicle id>-<number>.jpg.
+// A car uses R2 only when its sheet "photos" column has a count (c.hosted). Other cars stay on Google Drive.
+// If a photo is missing from R2, the site falls back to the Google Drive copy.
+const USE_R2 = true;
+const PHOTO_BASE = "https://photos.rimanmotorgroup.co.ke/";
 function localPhoto(c, i) {
+  if (USE_R2 && c.hosted && c.id) return `${PHOTO_BASE}${encodeURIComponent(c.id)}-${i + 1}.jpg`;
   return HOSTED_PHOTOS && c.id ? `photo-${encodeURIComponent(c.id)}-${i + 1}.jpg` : "";
 }
 // If a hosted photo is missing, the site falls back to the Google Drive copy
 function img(fid, alt, eager, w = 800, prio = "", local = "") {
-  if (!fid) return `<div class="noimg" role="img" aria-label="${esc(alt)}"></div>`;
-  return `<img src="${local || thumb(fid, w)}" alt="${esc(alt)}" loading="${eager ? "eager" : "lazy"}"${prio ? ` fetchpriority="${prio}"` : ""} data-alt="${local ? thumb(fid, w) : altThumb(fid, w)}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.style.display='none'}">`;
+  if (!fid && !local) return `<div class="noimg" role="img" aria-label="${esc(alt)}"></div>`;
+  return `<img src="${local || thumb(fid, w)}" alt="${esc(alt)}" loading="${eager ? "eager" : "lazy"}"${prio ? ` fetchpriority="${prio}"` : ""} data-alt="${local ? (fid ? thumb(fid, w) : "") : altThumb(fid, w)}" data-alt2="${local ? local.replace(".jpg", ".png") : ""}" onerror="if(this.dataset.alt2){this.src=this.dataset.alt2;this.dataset.alt2=''}else if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.style.display='none'}">`;
 }
 
 /* ---------- Load stock from the Google Sheet ---------- */
@@ -485,6 +491,10 @@ function toCar(r) {
     const fid = driveId(r[`image[${i}].url`]);
     if (fid && !seen.has(fid)) { seen.add(fid); images.push(fid); }
   }
+  // The sheet's "photos" column gives the number of photos. Photos are read by number from R2,
+  // so the list is padded to that count. Drive copies fill the first slots when they exist.
+  const count = parseInt(r.photos, 10) || 0;
+  const photos = Array.from({ length: Math.max(count, images.length) }, (_, i) => images[i] || `r2-${r.vehicle_id}-${i + 1}`);
   const desc = r.description || "";
   const status = `${r.availability || ""} ${r.Availability || ""}`.toLowerCase();
   const sold = /^yes$/i.test((r.Sold || "").trim()) || /sold/.test(status);
@@ -506,7 +516,8 @@ function toCar(r) {
     driveCode: (r.drivetrain || "").trim().toUpperCase(),
     // Buyers see "petrol". The sheet keeps GASOLINE, and Meta gets the code from the fuel column.
     description: desc.replace(/\bgasoline\b/gi, "petrol"),
-    images,
+    images: photos,
+    hosted: count > 0,
     link: safeUrl(r.url),
     available: !sold && !reserved && !/unavailable/.test(status),
     reserved,
@@ -679,7 +690,7 @@ function openCar(id) {
         const main = img(fid, c.title, i < 2, i < 2 ? 600 : 800, i < 2 ? "high" : "", localPhoto(c, i));
         // Blurred copy of the same photo fills the frame behind it, so landscape photos show whole with no empty bars.
         // It uses the same address as the main photo, so the browser reuses the download.
-        const bg = fid ? `<img class="gbg" src="${localPhoto(c, i) || thumb(fid, i < 2 ? 600 : 800)}" alt="" aria-hidden="true" loading="lazy">` : "";
+        const bg = fid ? `<img class="gbg" src="${localPhoto(c, i) || thumb(fid, i < 2 ? 600 : 800)}" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;if(this.src.endsWith('.jpg'))this.src=this.src.slice(0,-4)+'.png'">` : "";
         return `<div data-idx="${i}">${bg}${main.replace("<img ", '<img class="gfg" ')}</div>`;
       }).join("")
     : `<div class="noimg"></div>`;
@@ -922,7 +933,7 @@ const vImg = document.getElementById("vImg");
 const vCount = document.getElementById("vCount");
 const vPrevBtn = document.getElementById("vPrev");
 const vNextBtn = document.getElementById("vNext");
-const V = { list: [], i: 0, s: 1, x: 0, y: 0 };
+const V = { list: [], i: 0, s: 1, x: 0, y: 0, src: null };
 const pointers = new Map();
 let pinchStart = null, downX = 0, downY = 0, swipeDx = 0, swipeDy = 0, lastTap = 0;
 
@@ -941,18 +952,21 @@ function resetZoom() {
 function showPhoto() {
   resetZoom();
   vImg.dataset.fb = "";
+  const primary = V.src ? V.src(V.i) : thumb(V.list[V.i], 1200);
   vImg.onerror = () => {
-    if (vImg.dataset.fb !== "1") { vImg.dataset.fb = "1"; vImg.src = altThumb(V.list[V.i]); }
+    if (vImg.dataset.fb === "" && primary.endsWith(".jpg")) { vImg.dataset.fb = "png"; vImg.src = primary.slice(0, -4) + ".png"; }
+    else if (vImg.dataset.fb !== "1") { vImg.dataset.fb = "1"; vImg.src = altThumb(V.list[V.i]); }
   };
-  vImg.src = thumb(V.list[V.i], 1200);
+  vImg.src = primary;
   vCount.textContent = `${V.i + 1} / ${V.list.length}`;
   vPrevBtn.disabled = V.i === 0;
   vNextBtn.disabled = V.i >= V.list.length - 1;
   paint();
 }
 
-function openPhotos(list, start) {
+function openPhotos(list, start, srcFor) {
   V.list = list;
+  V.src = srcFor || null;
   V.i = start;
   showPhoto();
   viewer.classList.add("open");
@@ -1046,7 +1060,10 @@ document.addEventListener("keydown", e => {
 // Tapping a photo in the car details opens the viewer on that photo
 document.getElementById("sheet").addEventListener("click", e => {
   const tile = e.target.closest("[data-idx]");
-  if (tile && currentCar) openPhotos(currentCar.images, Number(tile.dataset.idx));
+  if (tile && currentCar) {
+    const car = currentCar;
+    openPhotos(car.images, Number(tile.dataset.idx), i => localPhoto(car, i) || thumb(car.images[i], 1200));
+  }
 });
 
 /* ---------- Deep links: ...#car=VEHICLE_ID opens that car directly ---------- */
