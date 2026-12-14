@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://docs.google.com">
 <link rel="preconnect" href="https://drive.google.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
+<link rel="preconnect" href="https://photos.rimanmotorgroup.co.ke">
 <!-- Meta Pixel (dataset "John"). Sends PageView on load and Contact on WhatsApp/Call taps. -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -585,7 +586,7 @@ function cardHTML(c, i = 99) {
   const cls = c.sold ? " is-sold" : c.reserved ? " is-reserved" : "";
   return `
   <div class="card${cls}" role="button" tabindex="0" data-id="${esc(c.id)}" aria-label="${esc(c.title)}, ${esc(priceText)}">
-    <div class="photo">${img(c.images[0], c.title, i < 3, 600, i < 3 ? "high" : "", localPhoto(c, 0))}${badge}</div>
+    <div class="photo">${img(c.images[0], c.title, i < 1, 600, i < 1 ? "high" : "", localPhoto(c, 0))}${badge}</div>
     <div class="info">
       <div class="price">${esc(priceText)}</div>
       <div class="name">${esc(c.title)}</div>
