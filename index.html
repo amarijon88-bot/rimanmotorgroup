@@ -697,7 +697,7 @@ function openCar(id) {
     : `<div class="noimg"></div>`;
   // Short description shown above the photos, so buyers read it without swiping. "Read more" opens the full text.
   const descBlock = c.description
-    ? `<div class="pad"><div class="desc clamp" id="desc">${esc(c.description)}</div><button class="readmore" id="readMore" hidden>Read more</button></div>`
+    ? `<div class="pad"><div class="desc" id="desc">${esc(c.description)}</div></div>`
     : "";
 
   document.getElementById("panel").innerHTML = `
