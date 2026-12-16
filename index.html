@@ -226,6 +226,9 @@ footer a{color:var(--muted)}
 .plabel{margin:0}
 .plabel{font-size:inherit;font-weight:700;letter-spacing:.04em;color:inherit}
 .price{text-transform:uppercase;font-weight:700}
+.facts .fact small{display:inline-block;background:#dfe5e2;color:#33413b;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;margin-bottom:6px}
+.side-cta{flex-shrink:0;width:128px;height:128px}
+.side-cta svg{width:64px;height:64px}
 .side-cta{width:64px;height:64px}
 .side-cta svg{width:32px;height:32px}
 @media (min-width:640px){.gallery>*{flex-basis:100%}}
@@ -696,10 +699,10 @@ function openCar(id) {
   const feat = uniqueFeature(c);
   const featShown = feat !== "5-seater" || /5[\s-]?seater/i.test(desc) ? feat : "";
   const facts = [
-    ["⚙️", c.engine ? c.engine + "cc" : "—", "Engine"],
-    ["⛽", showFuel(c.fuel) || "—", "Fuel"],
-    ["🔶", featShown || "—", "Feature"],
-    ["📍", place || "—", "Location"]
+    ["", c.engine ? c.engine + "cc" : "—", "Cc"],
+    ["", showFuel(c.fuel) || "—", "Fuel"],
+    ["", (featShown || "—").toUpperCase(), "Feature"],
+    ["", place || "—", "Location"]
   ];
   const details = [
     ["Make", c.make], ["Model", c.model], ["Year", c.year],
@@ -732,7 +735,7 @@ function openCar(id) {
     <div class="pad">
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
-      <div class="facts">${facts.map(([ic, v, k]) => `<div class="fact"><span class="fi" aria-hidden="true">${ic}</span><strong>${esc(String(v))}</strong><small>${k}</small></div>`).join("")}</div>
+      <div class="facts">${facts.map(([ic, v, k]) => `<div class="fact"><small>${k}</small><strong>${esc(String(v))}</strong></div>`).join("")}</div>
     </div>
     ${descBlock}
     <div class="pad">
