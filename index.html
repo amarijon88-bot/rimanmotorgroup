@@ -214,6 +214,10 @@ footer a{color:var(--muted)}
 .car-cta.wa{background:#13803f;color:#fff}
 .car-cta svg{width:20px;height:20px;flex:0 0 auto}
 .car-cta span{white-space:nowrap;font-size:11px;font-weight:600;line-height:1.1}
+.car-side{position:sticky;bottom:16px;height:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;padding-right:12px;overflow:visible;z-index:6;pointer-events:none}
+.side-cta{pointer-events:auto;width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#fff;color:#13803f;border:1.5px solid #13803f;box-shadow:0 3px 10px rgba(0,0,0,.18);margin-top:10px}
+.side-cta.wa{background:#13803f;color:#fff}
+.side-cta svg{width:24px;height:24px}
 @media (min-width:640px){.gallery>*{flex-basis:100%}}
 .gwrap{position:relative}
 .g-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}
@@ -673,12 +677,19 @@ function openCar(id) {
 
   const msg = `Hi, please send me the photos and details of the ${c.title}${c.id ? " (ref " + c.id + ")" : ""} at ${fmtKES(c.price)}. Is it still available?`;
   // Always four boxes: one standout feature, engine, fuel and drivetrain. Year is already in the title.
-  // Key facts across the top, then the details as label and value pairs. Empty details are left out.
+  // Quick scan strip: engine size, viewing location, fuel and one unique feature.
+  // Each value comes from the sheet or the description. A value that is not found shows a dash, never a guess.
+  const PLACES = ["Roysambu", "Kasarani", "Kiambu Road", "Kikuyu", "Kilimani", "Westlands", "Kamulu", "Ruiru", "Lavington", "Mountain View", "South C", "Industrial Area"];
+  const desc = c.description || "";
+  const viewingLine = (desc.match(/viewing[^.\n]*/i) || [desc])[0];
+  const place = PLACES.find(p => new RegExp(p, "i").test(viewingLine)) || PLACES.find(p => new RegExp(p, "i").test(desc)) || "";
+  const feat = uniqueFeature(c);
+  const featShown = feat !== "5-seater" || /5[\s-]?seater/i.test(desc) ? feat : "";
   const facts = [
-    [uniqueFeature(c), "Feature"],
-    [c.transmission || "—", "Transmission"],
+    [c.engine ? c.engine + "cc" : "—", "Engine"],
+    [place || "—", "Location"],
     [showFuel(c.fuel) || "—", "Fuel"],
-    [c.engine ? c.engine + "cc" : "—", "Engine"]
+    [featShown || "—", "Feature"]
   ];
   const details = [
     ["Make", c.make], ["Model", c.model], ["Year", c.year],
@@ -688,10 +699,11 @@ function openCar(id) {
   // The rest use 800px for sharper scrolling.
   const gallery = c.images.length
     ? c.images.map((fid, i) => {
-        const main = img(fid, c.title, i < 2, i < 2 ? 600 : 800, i < 2 ? "high" : "", localPhoto(c, i));
+        // Photo 1 is the highest priority. Photo 2 loads straight after it. Later photos load as the buyer scrolls.
+        const main = img(fid, c.title, i < 2, i < 2 ? 600 : 800, i === 0 ? "high" : "", localPhoto(c, i));
         // Blurred copy of the same photo fills the frame behind it, so landscape photos show whole with no empty bars.
         // It uses the same address as the main photo, so the browser reuses the download.
-        const bg = fid ? `<img class="gbg" src="${localPhoto(c, i) || thumb(fid, i < 2 ? 600 : 800)}" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;if(this.src.endsWith('.jpg'))this.src=this.src.slice(0,-4)+'.png'">` : "";
+        const bg = fid ? `<img class="gbg" src="${localPhoto(c, i) || thumb(fid, i < 2 ? 600 : 800)}" alt="" aria-hidden="true" loading="${i < 2 ? "eager" : "lazy"}" onerror="this.onerror=null;if(this.src.endsWith('.jpg'))this.src=this.src.slice(0,-4)+'.png'">` : "";
         return `<div data-idx="${i}">${bg}${main.replace("<img ", '<img class="gfg" ')}</div>`;
       }).join("")
     : `<div class="noimg"></div>`;
@@ -710,10 +722,7 @@ function openCar(id) {
     <div class="pad">
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
-      <div class="car-contact">
-        <a class="car-cta wa" id="carWa" href="#" target="_blank" rel="noopener" data-track="whatsapp" aria-label="WhatsApp us about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp us about this car</span></a>
-        <a class="car-cta" id="carCall" href="#" data-track="call" aria-label="Call us about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call us about this car</span></a>
-      </div>
+      <div class="facts">${facts.map(([v, k]) => `<div class="fact"><strong>${esc(String(v))}</strong><small>${k}</small></div>`).join("")}</div>
     </div>
     ${descBlock}
     <div class="pad">
@@ -722,6 +731,7 @@ function openCar(id) {
     <div class="pad">
       <div class="pay"><strong>Payment:</strong> ${esc(CONFIG.PAYMENT_TEXT)}</div>
     </div>
+    <div class="car-side"><a class="side-cta wa" id="carWa" href="#" target="_blank" rel="noopener" data-track="whatsapp" aria-label="WhatsApp us about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="side-cta" id="carCall" href="#" data-track="call" aria-label="Call us about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
     </div>`;
   // WhatsApp names this car. Call dials the shop.
   document.getElementById("carWa").href = waLink(contactMessage());
