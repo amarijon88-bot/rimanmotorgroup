@@ -205,6 +205,7 @@ footer a{color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 12px;padding:9px 6px;border-radius:12px;background:#f3f5f4;text-align:center}
 .fact strong{display:block;font-size:14px;font-weight:800;line-height:1.2}
 .facts .fact small{display:none}
+.facts .fact strong{text-transform:uppercase}
 .fact small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 6px}
 .kv small{display:block;color:var(--muted);font-size:12px}
@@ -635,10 +636,12 @@ function renderGrid() {
 // Picks the single most important standout feature from the description, in priority order.
 // Only words the description actually uses; "5-seater" if none is found.
 function uniqueFeature(c) {
-  const d = (c.description || "").toLowerCase();
+  // Phrases like "no sunroof" or "without leather" are removed first, so a missing feature is never shown as present.
+  const d = (c.description || "").toLowerCase().replace(/\b(no|without)\s+[a-z]+(\s+[a-z]+)?/g, " ");
   const rules = [
     [/\b(sun|moon)\s?roof\b/, "Sunroof"],
     [/\b7[\s-]?seater\b|\bseven[\s-]seater\b/, "7-seater"],
+    [/\bmanual\b/, "Manual"],
     [/\bhybrid\b/, "Hybrid"],
     [/\b4\s?wd\b|\b4x4\b|\bawd\b|four[\s-]wheel/, "4WD"],
     [/\bturbo/, "Turbo"],
