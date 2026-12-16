@@ -218,6 +218,16 @@ footer a{color:var(--muted)}
 .side-cta{pointer-events:auto;width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#fff;color:#13803f;border:1.5px solid #13803f;box-shadow:0 3px 10px rgba(0,0,0,.18);margin-top:10px}
 .side-cta.wa{background:#13803f;color:#fff}
 .side-cta svg{width:24px;height:24px}
+.plabel{font-size:13px;font-weight:700;letter-spacing:.08em;color:#4b5a53;margin:10px 0 4px}
+.facts{padding:12px 6px}
+.facts .fact strong{font-size:18px;font-weight:700;line-height:1.25}
+.facts .fi{display:block;font-size:24px;line-height:1.1;margin-bottom:4px}
+.price-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plabel{margin:0}
+.plabel{font-size:inherit;font-weight:700;letter-spacing:.04em;color:inherit}
+.price{text-transform:uppercase;font-weight:700}
+.side-cta{width:64px;height:64px}
+.side-cta svg{width:32px;height:32px}
 @media (min-width:640px){.gallery>*{flex-basis:100%}}
 .gwrap{position:relative}
 .g-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:999px;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}
@@ -686,10 +696,10 @@ function openCar(id) {
   const feat = uniqueFeature(c);
   const featShown = feat !== "5-seater" || /5[\s-]?seater/i.test(desc) ? feat : "";
   const facts = [
-    [c.engine ? c.engine + "cc" : "—", "Engine"],
-    [place || "—", "Location"],
-    [showFuel(c.fuel) || "—", "Fuel"],
-    [featShown || "—", "Feature"]
+    ["⚙️", c.engine ? c.engine + "cc" : "—", "Engine"],
+    ["⛽", showFuel(c.fuel) || "—", "Fuel"],
+    ["🔶", featShown || "—", "Feature"],
+    ["📍", place || "—", "Location"]
   ];
   const details = [
     ["Make", c.make], ["Model", c.model], ["Year", c.year],
@@ -717,12 +727,12 @@ function openCar(id) {
     <div class="gwrap"><div class="gallery">${gallery}</div>${c.images.length > 1 ? `<button class="g-nav g-prev" id="gPrev" aria-label="Previous photo">&lsaquo;</button><button class="g-nav g-next" id="gNext" aria-label="Next photo">&rsaquo;</button><div class="gdots" id="gdots">${c.images.map((_, i) => `<span class="gdot${i === 0 ? " on" : ""}"></span>`).join("")}</div>` : ""}</div>
     <div class="pad head">
       <h2 id="dTitle">${esc(c.title)}</h2>
-      <div class="price">${c.sold ? "SOLD" : esc(fmtKES(c.price))}</div>
+      <div class="price">${c.sold ? "SOLD" : `<span class="plabel">PRICE</span> - ${esc(fmtKES(c.price))}`}</div>
     </div>
     <div class="pad">
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
-      <div class="facts">${facts.map(([v, k]) => `<div class="fact"><strong>${esc(String(v))}</strong><small>${k}</small></div>`).join("")}</div>
+      <div class="facts">${facts.map(([ic, v, k]) => `<div class="fact"><span class="fi" aria-hidden="true">${ic}</span><strong>${esc(String(v))}</strong><small>${k}</small></div>`).join("")}</div>
     </div>
     ${descBlock}
     <div class="pad">
