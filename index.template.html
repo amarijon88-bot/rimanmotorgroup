@@ -18,13 +18,13 @@
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];
-// Load the Meta script once the page has finished loading, so photos are not competing with it.
+// Load the Meta script as soon as the page's HTML is ready (before the photos finish), so early visits are tracked.
 // Any calls made before then are queued by the stub above and sent once the script arrives.
 // A 4-second fallback makes sure it still loads on slow connections.
 function loadPixel(){if(loadPixel.done)return;loadPixel.done=!0;t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}
-if(b.readyState==="complete")setTimeout(loadPixel,0);else f.addEventListener("load",function(){setTimeout(loadPixel,300)},{once:!0});
+if(b.readyState==="loading")b.addEventListener("DOMContentLoaded",function(){setTimeout(loadPixel,0)},{once:!0});else setTimeout(loadPixel,0);
 f.setTimeout(loadPixel,4000);
 }(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
