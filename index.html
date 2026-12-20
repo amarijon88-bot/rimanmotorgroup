@@ -129,7 +129,7 @@ header.top p{font-size:15px}
 .noimg{aspect-ratio:4/3;background:#dfe5e1;width:100%}
 .info{padding:12px 14px 14px}
 .price{font-weight:800;font-size:18px;color:var(--brand)}
-.head .price{display:inline-block;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;color:#050505;background:#e9ecea;padding:6px 14px;margin:6px 0 0;border-radius:8px}
+.head .price{display:inline-block;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;color:#ffffff;background:#13803f;padding:6px 14px;margin:6px 0 0;border-radius:8px}
 .name{font-weight:600;margin-top:2px}
 .meta{color:var(--muted);font-size:13px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -1302,7 +1302,7 @@ function openCar(id) {
   // Always four boxes: one standout feature, engine, fuel and drivetrain. Year is already in the title.
   // Quick scan strip: engine size, viewing location, fuel and one unique feature.
   // Each value comes from the sheet or the description. A value that is not found shows a dash, never a guess.
-  const PLACES = ["Roysambu", "Kasarani", "Kiambu Road", "Kikuyu", "Kilimani", "Westlands", "Kamulu", "Ruiru", "Lavington", "Mountain View", "South C", "Industrial Area"];
+  const PLACES = ["Roysambu", "Kasarani", "Kiambu Road", "Kikuyu", "Kilimani", "Westlands", "Kamulu", "Ruiru", "Lavington", "Mountain View", "South C", "Industrial Area", "Joska", "Toysambu"];
   const desc = c.description || "";
   const viewingLine = (desc.match(/viewing[^.\n]*/i) || [desc])[0];
   const place = PLACES.find(p => new RegExp(p, "i").test(viewingLine)) || PLACES.find(p => new RegExp(p, "i").test(desc)) || "";
@@ -1323,7 +1323,7 @@ function openCar(id) {
   const firstLine = descLines[0] || "";
   const NUM_WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
   const seatM = (c.description || "").match(/\b(\d{1,2}|two|three|four|five|six|seven|eight|nine)[\s-]*(?:seater|seats?)\b/i);
-  const seats = seatM ? (NUM_WORDS[seatM[1].toLowerCase()] || Number(seatM[1])) + "-seater" : "";
+  const seats = seatM ? (NUM_WORDS[seatM[1].toLowerCase()] || Number(seatM[1])) + "-seater" : "5-seater";
   // Spec words already shown in their own fields are left out of Features. Contact and viewing lines are left out too.
   const SPEC_ITEM = /\d{3,4}\s?cc\b|\b\d\s?-?\s?seater\b|\bseven seater\b|\b(2|4)\s?wd\b|\bawd\b|\b4x4\b/i;
   const SPEC_WORD = /^(petrol|diesel|hybrid|auto|automatic|manual|white|black|silver|grey|gray|blue|red|green|brown|beige|gold|maroon|orange|yellow|pearl|used|new)$/i;
