@@ -129,7 +129,7 @@ header.top p{font-size:15px}
 .noimg{aspect-ratio:4/3;background:#dfe5e1;width:100%}
 .info{padding:12px 14px 14px}
 .price{font-weight:800;font-size:18px;color:var(--brand)}
-.head .price{display:inline-block;font-size:20px;font-weight:700;letter-spacing:0;text-transform:none;color:#050505;background:#e9ecea;padding:6px 14px;margin:6px 0 0;border-radius:8px}
+.head .price{display:inline-block;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;color:#050505;background:#e9ecea;padding:6px 14px;margin:6px 0 0;border-radius:8px}
 .name{font-weight:600;margin-top:2px}
 .meta{color:var(--muted);font-size:13px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -276,6 +276,11 @@ footer a{color:var(--muted)}
 .v-next{right:10px}
 .gcount{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 4px}
 .head h2{margin-top:6px;font-size:20px;font-weight:700;line-height:1.3;color:#050505}
+.sec-label{margin:22px 0 2px;font-size:15px;font-weight:700;color:var(--ink)}
+.fields{margin-top:8px}
+.frow{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.fk{flex:0 0 110px;color:#4b5a53}
+.fv{flex:1;font-weight:600;min-width:0}
 </style>
 </head>
 <body>
@@ -765,8 +770,9 @@ function openCar(id) {
     <div class="pad">
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
+      <div class="sec-label">Description</div>
       <div class="desc" id="desc">${esc(firstLine)}</div>
-      <div class="grid2 structured">${info.map(([k, v]) => `<div class="kv"${k === "Features" ? ' style="grid-column:1/-1"' : ""}><small>${k}</small><span>${esc(String(v))}</span></div>`).join("")}</div>
+      <div class="fields">${info.map(([k, v]) => `<div class="frow"><span class="fk">${k}</span><span class="fv">${esc(String(v))}</span></div>`).join("")}</div>
     </div>
     </div>`;
   // WhatsApp names this car. Call dials the shop.
