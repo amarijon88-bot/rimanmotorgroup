@@ -129,7 +129,7 @@ header.top p{font-size:15px}
 .noimg{aspect-ratio:4/3;background:#dfe5e1;width:100%}
 .info{padding:12px 14px 14px}
 .price{font-weight:800;font-size:18px;color:var(--brand)}
-.head .price{display:block;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;color:#050505;background:none;padding:0;margin:2px 0 0;border-radius:0}
+.head .price{display:inline-block;font-size:20px;font-weight:700;letter-spacing:0;text-transform:none;color:#050505;background:#e9ecea;padding:6px 14px;margin:6px 0 0;border-radius:8px}
 .name{font-weight:600;margin-top:2px}
 .meta{color:var(--muted);font-size:13px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -1313,6 +1313,28 @@ function openCar(id) {
     ["Make", c.make], ["Model", c.model], ["Year", c.year],
     ["Body", showBody(c.body)], ["Colour", c.colour], ["Drivetrain", c.drivetrain], ["Condition", c.condition]
   ].filter(([, v]) => v !== "" && v !== null && v !== undefined && v !== 0);
+  // Structured block: sheet values, then seating and features taken from the description. A value not found shows a dash.
+  const descLines = (c.description || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const firstLine = descLines[0] || "";
+  const NUM_WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+  const seatM = (c.description || "").match(/\b(\d{1,2}|two|three|four|five|six|seven|eight|nine)[\s-]*(?:seater|seats?)\b/i);
+  const seats = seatM ? (NUM_WORDS[seatM[1].toLowerCase()] || Number(seatM[1])) + "-seater" : "";
+  // Spec words already shown in their own fields are left out of Features. Contact and viewing lines are left out too.
+  const SPEC_ITEM = /\d{3,4}\s?cc\b|\b\d\s?-?\s?seater\b|\bseven seater\b|\b(2|4)\s?wd\b|\bawd\b|\b4x4\b/i;
+  const SPEC_WORD = /^(petrol|diesel|hybrid|auto|automatic|manual|white|black|silver|grey|gray|blue|red|green|brown|beige|gold|maroon|orange|yellow|pearl|used|new)$/i;
+  const CONTACT_LINE = /viewing|call|whatsapp|mechanic/i;
+  const featureItems = descLines.slice(1)
+    .filter(l => !CONTACT_LINE.test(l))
+    .flatMap(l => l.split(/,|·/))
+    .map(x => x.trim().replace(/\.$/, ""))
+    .filter(x => x && !SPEC_ITEM.test(x) && !SPEC_WORD.test(x));
+  const featureText = featureItems.join(", ");
+  const featuresShown = featureText ? featureText.charAt(0).toUpperCase() + featureText.slice(1) : "";
+  const info = [
+    ["Make", c.make], ["Model", c.model], ["Year", c.year],
+    ["Drive", c.drivetrain], ["Cc", c.engine ? c.engine + "cc" : ""], ["Fuel type", showFuel(c.fuel)],
+    ["Seating", seats], ["Features", featuresShown], ["Location", place]
+  ].map(([k, v]) => [k, v === "" || v === null || v === undefined ? "—" : v]);
   // The first two photos use the 600px size, the same as the car list, so they are already downloaded and show at once.
   // The rest use 800px for sharper scrolling.
   const gallery = c.images.length
@@ -1340,14 +1362,8 @@ function openCar(id) {
     <div class="pad">
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
-      <div class="facts">${facts.map(([ic, v, k]) => `<div class="fact"><small>${k}</small><strong>${esc(String(v))}</strong></div>`).join("")}</div>
-    </div>
-    ${descBlock}
-    <div class="pad">
-      <div class="grid2">${details.map(([k, v]) => `<div class="kv"><small>${k}</small><span>${esc(String(v))}</span></div>`).join("")}</div>
-    </div>
-    <div class="pad">
-      <div class="pay"><strong>Payment:</strong> ${esc(CONFIG.PAYMENT_TEXT)}</div>
+      <div class="desc" id="desc">${esc(firstLine)}</div>
+      <div class="grid2 structured">${info.map(([k, v]) => `<div class="kv"${k === "Features" ? ' style="grid-column:1/-1"' : ""}><small>${k}</small><span>${esc(String(v))}</span></div>`).join("")}</div>
     </div>
     </div>`;
   // WhatsApp names this car. Call dials the shop.
