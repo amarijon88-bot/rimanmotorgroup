@@ -129,7 +129,7 @@ header.top p{font-size:15px}
 .noimg{aspect-ratio:4/3;background:#dfe5e1;width:100%}
 .info{padding:12px 14px 14px}
 .price{font-weight:800;font-size:18px;color:var(--brand)}
-.head .price{display:inline-block;font-size:24px;letter-spacing:-.01em;margin-top:4px;background:#1c2331;color:#ffffff;padding:5px 12px;border-radius:10px}
+.head .price{display:block;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;color:#050505;background:none;padding:0;margin:2px 0 0;border-radius:0}
 .name{font-weight:600;margin-top:2px}
 .meta{color:var(--muted);font-size:13px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -171,6 +171,9 @@ footer a{color:var(--muted)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:#1c2331;border-top:3px solid #f5a623;padding:6px 0;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px 0;color:#ffffff;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .tab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab svg.fillic{fill:currentColor;stroke:none}
+.tab{text-decoration:none;text-align:center}
+.tab-wa{color:#4ade80}
 .bar .btn{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;font-size:15px;letter-spacing:.01em}
 .bar .btn svg{width:22px;height:22px;flex:0 0 auto}
 /* Each button is a full-width column (like an Android dock); the circle is drawn in the middle */
@@ -187,7 +190,7 @@ footer a{color:var(--muted)}
 .bar .btn-call{color:#0b57d0}
 .btn-round{box-sizing:border-box}
 .btn-home svg{width:24px;height:24px}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20;padding-bottom:64px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20;padding-bottom:76px}
 .sheet.open{display:flex}
 .panel{background:var(--surface);width:100%;max-width:680px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:10px 0 20px}
 .grip{width:40px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 10px}
@@ -272,7 +275,7 @@ footer a{color:var(--muted)}
 .v-prev{left:10px}
 .v-next{right:10px}
 .gcount{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 4px}
-.head h2{margin-top:6px;font-size:24px;font-weight:800;line-height:1.2}
+.head h2{margin-top:6px;font-size:20px;font-weight:700;line-height:1.3;color:#050505}
 </style>
 </head>
 <body>
@@ -343,7 +346,9 @@ footer a{color:var(--muted)}
 <footer>&copy; 2026 Riman Motor Group &middot; Nairobi &middot; <a href="#privacy">Privacy notice</a></footer>
 
 <nav class="bar" aria-label="Main">
-  <button class="tab" id="homeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Browse our stock</span></button>
+  <button class="tab" id="homeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Our stock</span></button>
+  <a class="tab" id="navCall" href="#" data-track="call"><svg class="fillic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a>
+  <a class="tab tab-wa" id="navWa" href="#" target="_blank" rel="noopener" data-track="whatsapp"><svg class="fillic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
   <button class="tab" id="sellNavBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Sell your car</span></button>
 </nav>
 
@@ -733,7 +738,7 @@ function openCar(id) {
     <div class="gwrap"><div class="gallery">${gallery}</div>${c.images.length > 1 ? `<button class="g-nav g-prev" id="gPrev" aria-label="Previous photo">&lsaquo;</button><button class="g-nav g-next" id="gNext" aria-label="Next photo">&rsaquo;</button><div class="gdots" id="gdots">${c.images.map((_, i) => `<span class="gdot${i === 0 ? " on" : ""}"></span>`).join("")}</div>` : ""}</div>
     <div class="pad head">
       <h2 id="dTitle">${esc(c.title)}</h2>
-      <div class="price">${c.sold ? "SOLD" : `<span class="plabel">PRICE</span> - ${esc(fmtKES(c.price))}`}</div>
+      <div class="price">${c.sold ? "SOLD" : esc(fmtKES(c.price))}</div>
     </div>
     <div class="pad">
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
@@ -747,11 +752,10 @@ function openCar(id) {
     <div class="pad">
       <div class="pay"><strong>Payment:</strong> ${esc(CONFIG.PAYMENT_TEXT)}</div>
     </div>
-    <div class="car-side"><a class="side-cta wa" id="carWa" href="#" target="_blank" rel="noopener" data-track="whatsapp" aria-label="WhatsApp us about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="side-cta" id="carCall" href="#" data-track="call" aria-label="Call us about this car"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
     </div>`;
   // WhatsApp names this car. Call dials the shop.
-  document.getElementById("carWa").href = waLink(contactMessage());
-  document.getElementById("carCall").href = `tel:+${CONFIG.PHONE_INTL}`;
+  document.getElementById("navWa").href = waLink(contactMessage());
+  document.getElementById("navCall").href = `tel:+${CONFIG.PHONE_INTL}`;
   // Show "Read more" only when the description is actually cut off
   const dEl = document.getElementById("desc");
   const rm = document.getElementById("readMore");
@@ -810,6 +814,7 @@ function openCar(id) {
 }
 
 function closeSheet() {
+  document.getElementById("navWa").href = waLink("Hi, I would like to see the cars you have in stock.");
   document.getElementById("sheet").classList.remove("open");
   currentCar = null;
   history.replaceState(null, "", location.pathname + location.search);
@@ -1137,6 +1142,8 @@ function sellMessage() {
 function openSell() { document.getElementById("sellSheet").classList.add("open"); }
 function closeSell() { document.getElementById("sellSheet").classList.remove("open"); }
 document.getElementById("sellNavBtn").addEventListener("click", openSell);
+document.getElementById("navWa").href = waLink("Hi, I would like to see the cars you have in stock.");
+document.getElementById("navCall").href = `tel:+${CONFIG.PHONE_INTL}`;
 document.getElementById("sellLink").addEventListener("click", e => { e.preventDefault(); openSell(); });
 document.getElementById("sClose").addEventListener("click", closeSell);
 document.getElementById("sellSheet").addEventListener("click", e => { if (e.target.id === "sellSheet") closeSell(); });
