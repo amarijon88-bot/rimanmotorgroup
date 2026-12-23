@@ -256,7 +256,7 @@ footer a{color:var(--muted)}
 .specs4 .feat{white-space:normal;line-height:1.25}
 .more{margin:0 0 10px}
 .more summary{font-size:14px;color:var(--accent,#0b6b4f);cursor:pointer;padding:6px 0}
-.desc{white-space:pre-line;font-size:15px;margin:10px 0}
+.desc{white-space:pre-line;font-size:17px;line-height:1.5;margin:10px 0}
 .desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:8px 0 2px}
 .desc.clamp.open{display:block;overflow:visible}
 .readmore{background:none;border:0;color:var(--accent,#0b6b4f);font-size:15px;font-weight:600;padding:4px 0 10px;cursor:pointer}
@@ -571,7 +571,7 @@ const STATIC_ROWS = [
   {
     "vehicle_id": "FORESTER2003",
     "title": "2003 Subaru Forester",
-    "description": "Turbo AWD Forester, manual — KSh 750,000.\n2003 · 2000cc petrol · 200,000 km · grey\nTurbocharged AWD with aftermarket turbo, intercooler and brakes — set up and ready to drive\nHonest, well looked-after, no surprises\nLogbook ready for transfer — clean papers, viewing welcome\nViewing at Lavington, Mon–Sat, 8am–5pm\nOnly one available — call or WhatsApp to book your viewing",
+    "description": "Turbo AWD Forester, manual — KSh 750,000.\n2003 · 2000cc petrol · 200,000 km · grey\n\nTurbocharged AWD with aftermarket turbo, intercooler and brakes — set up and ready to drive\n\nHonest, well looked-after, no surprises\n\nLogbook ready for transfer — clean papers, viewing welcome\n\nViewing at Lavington, Mon–Sat, 8am–5pm\nOnly one available — call or WhatsApp to book your viewing",
     "price": "750000 KES",
     "image[0].url": "https://photos.rimanmotorgroup.co.ke/FORESTER2003-1.jpg?v=4",
     "image[1].url": "",
@@ -1597,7 +1597,6 @@ function openCar(id) {
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
       <div class="sec-label">Description</div>
       <div class="desc" id="desc">${esc(c.description || "")}</div>
-      <div class="fields">${info.map(([k, v]) => `<div class="frow"><span class="fk">${k}</span><span class="fv">${esc(String(v))}</span></div>`).join("")}</div>
     </div>
     </div>`;
   // WhatsApp names this car. Call dials the shop.
