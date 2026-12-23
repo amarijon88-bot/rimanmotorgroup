@@ -571,7 +571,7 @@ const STATIC_ROWS = [
   {
     "vehicle_id": "FORESTER2003",
     "title": "2003 Subaru Forester",
-    "description": "Manual turbo AWD Subaru Forester on sale.\n2003 Subaru Forester · KSh 750,000 · Manual\nTurbocharged AWD, 2000cc petrol, 200,000 km, grey.\nAftermarket brakes, intercooler and turbo.\nOwnership papers: logbook ready for transfer.\nViewing at Lavington, Monday to Saturday, 8am to 5pm.\nCall or WhatsApp to book a viewing",
+    "description": "Turbo AWD Forester, manual — KSh 750,000.\n2003 · 2000cc petrol · 200,000 km · grey\nTurbocharged AWD with aftermarket turbo, intercooler and brakes — set up and ready to drive\nHonest, well looked-after, no surprises\nLogbook ready for transfer — clean papers, viewing welcome\nViewing at Lavington, Mon–Sat, 8am–5pm\nOnly one available — call or WhatsApp to book your viewing",
     "price": "750000 KES",
     "image[0].url": "https://photos.rimanmotorgroup.co.ke/FORESTER2003-1.jpg?v=4",
     "image[1].url": "",
@@ -1596,7 +1596,7 @@ function openCar(id) {
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
       <div class="sec-label">Description</div>
-      <div class="desc" id="desc">${esc(firstLine)}</div>
+      <div class="desc" id="desc">${esc(c.description || "")}</div>
       <div class="fields">${info.map(([k, v]) => `<div class="frow"><span class="fk">${k}</span><span class="fv">${esc(String(v))}</span></div>`).join("")}</div>
     </div>
     </div>`;
