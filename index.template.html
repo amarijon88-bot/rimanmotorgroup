@@ -777,7 +777,7 @@ function openCar(id) {
       ${c.sold ? '<div class="soldnote">This car has sold. Message us on WhatsApp and we will find you a similar one.</div>'
         : c.reserved ? '<div class="reservednote">This car is reserved. Message us on WhatsApp if you would like to be next if the deal falls through.</div>' : ""}
       <div class="sec-label">Description</div>
-      <div class="desc" id="desc">${esc(firstLine)}</div>
+      <div class="desc" id="desc">${esc(c.description || "")}</div>
       <div class="fields">${info.map(([k, v]) => `<div class="frow"><span class="fk">${k}</span><span class="fv">${esc(String(v))}</span></div>`).join("")}</div>
     </div>
     </div>`;
