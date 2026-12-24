@@ -1149,9 +1149,8 @@ document.getElementById("sheet").addEventListener("click", async e => {
 // WhatsApp message: names the car. Nothing about the buyer is asked for or sent.
 function contactMessage() {
   if (!currentCar) return "Hi, I'd like to see a car from your website. Is it available for viewing?";
-  const id = currentCar.id ? " (" + currentCar.id + ")" : "";
-  const price = currentCar.price > 0 ? " at " + fmtKES(currentCar.price) : "";
-  return `Hi, I'm interested in the ${currentCar.title}${id}${price}. Is it available for viewing?`;
+  const ref = currentCar.id ? " Ref: " + currentCar.id : "";
+  return `Hi, is the ${currentCar.title} still available?${ref}`;
 }
 
 // Bottom bar: sell link, and the "Find a car" sheet
