@@ -908,7 +908,8 @@ document.addEventListener("click", e => {
   track(buyer ? "Lead" : "Contact", {
     content_name: currentCar ? currentCar.title : "General enquiry",
     content_ids: currentCar ? [currentCar.id] : [],
-    content_category: "vehicle"
+    content_category: "vehicle",
+    ...(buyer ? { content_type: "vehicle" } : {})
   }, null);
   // Same split for Google Analytics
   if (buyer) ga("generate_lead", { item_id: currentCar ? currentCar.id : "", item_name: currentCar ? currentCar.title : "General enquiry", link_type: t.dataset.track });
